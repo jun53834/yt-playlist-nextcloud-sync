@@ -38,9 +38,10 @@ def download_playlist(url):
         "--download-archive", ARCHIVE_FILE,
         "--embed-metadata",
         "--parse-metadata", "playlist_title:%(meta_album)s",
+        "--parse-metadata", "playlist_index:%(track_number)s",
         "--embed-thumbnail",
         "--convert-thumbnails", "jpg",
-        "-o", f"{DOWNLOAD_DIR}/%(playlist_title,playlist|Playlists)s/%(title)s.%(ext)s"
+        "-o", f"{DOWNLOAD_DIR}/%(playlist_title,playlist|Playlists)s/%(playlist_index)02d - %(title)s.%(ext)s"
     ]
     
     if AUDIO_ONLY:
