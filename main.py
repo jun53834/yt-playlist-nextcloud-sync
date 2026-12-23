@@ -53,6 +53,7 @@ def download_playlist(url):
         "yt-dlp",
         "--download-archive", ARCHIVE_FILE,
         "--ignore-errors",
+        "--js-runtimes", "node",
         "--embed-metadata",
         "--parse-metadata", "playlist_title:%(meta_album)s",
         "--parse-metadata", "playlist_index:%(track_number)s",
@@ -71,7 +72,12 @@ def download_playlist(url):
         
     cmd.append(url)
     logging.info(f"Processing playlist: {url}")
-    subprocess.run(cmd, check=True)
+    result = subprocess.run(cmd, check=False)
+    if result.returncode:
+        logging.warning(
+            "yt-dlp exited with status %s; continuing with files downloaded successfully.",
+            result.returncode,
+        )
 
 def upload_to_nextcloud():
     client = get_webdav_client()
