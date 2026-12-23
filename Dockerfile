@@ -1,7 +1,7 @@
 FROM python:3.11-slim
 
-# Install ffmpeg required by yt-dlp
-RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
+# Install ffmpeg and a JavaScript runtime required by yt-dlp
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg nodejs \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
